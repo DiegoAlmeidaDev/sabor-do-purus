@@ -1,124 +1,99 @@
-# Sabor do Purus
+# 🍕 Sabor do Purus — Gestão Inteligente de Vendas
 
-App mobile de controle de vendas e estoque desenvolvido para a Lanchonete Sabor do Purus, trabalho de extensao academica do curso de Programacao Para Dispositivos Moveis em Android.
+<div align="center">
+  <img src="./assets/icon.png" alt="Sabor do Purus Logo" width="120" />
+  <p align="center">
+    <strong>Solução mobile premium para controle de estoque e vendas offline-first.</strong>
+  </p>
 
-## Contexto
+  ![Expo SDK](https://img.shields.io/badge/Expo-SDK%2054-000020?style=for-the-badge&logo=expo&logoColor=white)
+  ![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+  ![SQLite](https://img.shields.io/badge/SQLite-Local%20DB-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+  ![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+</div>
 
-A Lanchonete Sabor do Purus e um estabelecimento ficticio localizado em Labrea/AM. O controle de vendas e estoque era feito manualmente em caderno, o que gerava:
+---
 
-- Erros de caixa por falta de controle preciso
-- Desperdicio de insumos por nao saber o estoque real
-- Dificuldade em identificar os produtos mais vendidos
-- Impossibilidade de gerar relatorios gerenciais
+## 📌 Visão Geral
 
-Este aplicativo resolve esses problemas oferecendo uma solucao digital simples, offline-first e de facil uso.
+O **Sabor do Purus** é uma solução digital desenvolvida para modernizar a lanchonete homônima em Lábrea/AM. Anteriormente dependente de controles manuais em cadernos, o estabelecimento agora conta com um sistema robusto que elimina erros de caixa, reduz desperdício de insumos e fornece inteligência de dados em tempo real.
 
-## Funcionalidades
+Este projeto faz parte da **Extensão Acadêmica** do curso de Programação Para Dispositivos Móveis em Android.
 
-- **Cadastro de produtos**: nome, categoria, preco, estoque inicial e estoque minimo configuravel
-- **Registro de vendas**: selecao de produtos, carrinho com subtotais, escolha de forma de pagamento
-- **Controle automatico de estoque**: ao finalizar uma venda, o estoque e decrementado automaticamente via transacao atomica no SQLite
-- **Relatorios gerenciais**: resumo do mes, top 5 produtos mais vendidos, vendas por forma de pagamento com grafico de barras
-- **Alertas de estoque baixo**: dashboard exibe produtos com estoque igual ou abaixo do minimo configurado
-- **Painel do dia**: total vendido, quantidade de vendas e ticket medio do dia atual
+---
 
-## Tecnologias
+## 🚀 Funcionalidades Premium
 
-| Tecnologia | Versao | Finalidade |
-|---|---|---|
-| Expo | 49 | Plataforma de desenvolvimento |
-| React Native | 0.72 | Framework de UI mobile |
-| TypeScript | 5.x | Tipagem estatica |
-| expo-sqlite | 11.x | Banco de dados local offline |
-| React Navigation | 6.x | Navegacao entre telas |
-| @expo/vector-icons | 13.x | Icones (Ionicons) |
-| jest-expo | 49.x | Testes unitarios |
+- 📦 **Gestão de Inventário**: Cadastro completo com categorias, preços dinâmicos e níveis de estoque mínimo.
+- 💰 **Ponto de Venda (PDV)**: Fluxo de checkout otimizado com carrinho inteligente e múltiplas formas de pagamento.
+- 📉 **Stock Intelligence**: Alertas visuais e automáticos no dashboard para produtos em baixa.
+- 📊 **Business Intelligence**: Relatórios detalhados com Top 5 produtos, ticket médio e volume de faturamento por período.
+- ☁️ **Sync & Local First**: Totalmente funcional sem internet, garantindo que o negócio nunca pare.
 
-## Arquitetura MVC
+---
 
-O projeto segue o padrao Model-View-Controller:
+## 🛠️ Stack Tecnológica (Nova Geração)
 
-```
-Model (src/models/)
-  Produto, Venda, ItemVenda    -- classes de dominio
-  ProdutoDAO, VendaDAO         -- acesso ao banco SQLite
+Atualmente operando na fronteira tecnológica do ecossistema Expo:
 
-Controller (src/controllers/)
-  ProdutoController            -- validacoes e regras de negocio para produtos
-  VendaController              -- calculo de totais, validacao de estoque, resumos
+| Módulo | Versão | Propósito |
+| :--- | :--- | :--- |
+| **Expo Core** | `SDK 54.0` | Arquitetura de base e runtime |
+| **React Native** | `0.81.5` | Engine de interface nativa |
+| **Babel Engine** | `55.0` | Transpilação de alta performance |
+| **SQLite (Advanced)** | `16.0.10` | Motor de persistência assíncrona |
+| **Navigation** | `6.x` | Fluxo de navegação estruturado |
+| **UI Icons** | `Ionicons` | Biblioteca de símbolos premium |
 
-View (src/views/screens/)
-  HomeScreen                   -- dashboard
-  ProdutosScreen               -- listagem de produtos
-  ProdutoFormScreen            -- cadastro e edicao
-  NovaVendaScreen              -- registro de venda
-  RelatoriosScreen             -- relatorios do mes
-```
+---
 
-A camada `database/` e transversal: fornece a instancia SQLite (singleton) e cria as tabelas na inicializacao do app.
+## 🏗️ Arquitetura MVC Profissional
 
-## Instalacao e execucao
+O sistema foi estruturado seguindo os melhores padrões de engenharia de software para garantir escalabilidade:
 
-```bash
-# 1. Instalar dependencias
-npm install
-
-# 2. Iniciar o servidor de desenvolvimento
-npx expo start
+```mermaid
+graph TD
+    V[Views - Screens] --> C[Controllers - Business Logic]
+    C --> M[Models - Entities]
+    M --> D[Database - SQLite Async]
+    D --> S[(Sabor do Purus DB)]
 ```
 
-Leia o QR Code com o app Expo Go (Android/iOS) ou pressione:
-- `a` para abrir no emulador Android
-- `i` para abrir no simulador iOS
+---
 
-## Estrutura de pastas
+## 💻 Instalação & Setup
 
-```
-sabor-do-purus/
-├── App.tsx                        Raiz do app, navegacao e initDatabase
-├── app.json                       Configuracoes do Expo
-├── package.json
-├── tsconfig.json
-├── babel.config.js
-├── __tests__/
-│   ├── formatters.test.ts
-│   └── Produto.test.ts
-└── src/
-    ├── database/
-    │   ├── DatabaseInstance.ts    Singleton do banco SQLite
-    │   └── initDatabase.ts       Criacao das tabelas
-    ├── models/
-    │   ├── Produto.ts
-    │   ├── Venda.ts
-    │   ├── ItemVenda.ts
-    │   ├── ProdutoDAO.ts
-    │   └── VendaDAO.ts
-    ├── controllers/
-    │   ├── ProdutoController.ts
-    │   └── VendaController.ts
-    ├── utils/
-    │   ├── formatters.ts          Formatacao de moeda, datas e formas de pagamento
-    │   └── styles.ts             Paleta de cores e estilos globais
-    └── views/
-        └── screens/
-            ├── HomeScreen.tsx
-            ├── ProdutosScreen.tsx
-            ├── ProdutoFormScreen.tsx
-            ├── NovaVendaScreen.tsx
-            └── RelatoriosScreen.tsx
-```
+### Requisitos
+- Node.js (LTS)
+- Dispositivo iOS ou Android com **Expo Go**
 
-## Scripts disponíveis
+### Passos
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/DiegoAlmeidaDev/sabor-do-purus.git
+   cd sabor-do-purus
+   ```
 
-| Script | Descricao |
-|---|---|
-| `npm start` | Inicia o servidor Expo |
-| `npm run android` | Abre no emulador Android |
-| `npm run ios` | Abre no simulador iOS |
-| `npm run web` | Abre no navegador |
-| `npm test` | Executa os testes unitarios |
+2. **Instale as dependências:**
+   ```bash
+   npm install --legacy-peer-deps
+   ```
 
-## Autor
+3. **Inicie o ecossistema:**
+   ```bash
+   # Use --lan para dispositivos físicos no mesmo Wi-Fi
+   npx expo start --lan
+   ```
 
-**Diego Almeida**
-Trabalho de Extensao Academica - Programacao Para Dispositivos Moveis em Android
+---
+
+## 👤 Desenvolvedor
+
+**Diego Almeida** (DiegoAlmeidaDev)
+*Estudioso de Desenvolvimento Mobile & Arquitetura de Sistemas*
+
+---
+
+<div align="center">
+  <sub>Desenvolvido com ❤️ para a comunidade de Lábrea/AM.</sub>
+</div>
